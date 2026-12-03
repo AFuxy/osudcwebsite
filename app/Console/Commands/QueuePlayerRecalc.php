@@ -29,7 +29,9 @@ class QueuePlayerRecalc extends Command
     public function handle()
     {
         Player::query()->chunk(100, function ($players) {
-            RecalculatePlayerData::dispatch($players->pluck('user_id')->toArray());
+            foreach ($players as $player) {
+                RecalculatePlayerData::dispatch($player->user_id);
+            }
         });
     }
 }

@@ -34,7 +34,7 @@ class CalculatePPJob implements ShouldQueue
             ->update($ppValues);
 
         if (!env('PP_RECALCULATION_IN_PROGRESS')) {
-            // TODO: Update player stats
+            RecalculatePlayerData::dispatch($serialisedScore->user_id);
         }
     }
 
