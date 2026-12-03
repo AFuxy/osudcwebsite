@@ -47,6 +47,11 @@ logs() {
     docker compose -f docker-compose-dev.yml logs -f
 }
 
+recreate_workers() {
+    docker compose -f docker-compose-dev.yml up queue-worker-default --build -d
+    docker compose -f docker-compose-dev.yml up queue-worker-pp --build -d
+}
+
 COMMAND=${1:-up}
 
 if declare -f "$COMMAND" > /dev/null; then
