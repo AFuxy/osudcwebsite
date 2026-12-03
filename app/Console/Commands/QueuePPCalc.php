@@ -2,11 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Jobs\CalculatePlacement;
 use App\Jobs\CalculatePPJob;
-use App\Jobs\RecalculatePlayerData;
 use App\Models\DailyChallenge;
-use App\Models\Player;
 use App\Models\Score;
 use Illuminate\Console\Command;
 
@@ -58,7 +55,9 @@ class QueuePPCalc extends Command
 
                 $unserialisedScores = collect($unserialisedScores);
 
-                dispatch(new CalculatePPJob($unserialisedScores, $dailyChallenge->beatmap_id, $dailyChallenge->ruleset_id))->onQueue('pp');
+                foreach ($unserialisedScores as $unserialisedScore) {
+                    dispatch(new CalculatePPJob($unserialisedScore, $dailyChallenge->beatmap_id, $dailyChallenge->ruleset_id))->onQueue('pp');
+                }
             }
         });
     }

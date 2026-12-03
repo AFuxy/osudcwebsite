@@ -3,12 +3,9 @@
 namespace App\Console\Commands;
 
 use App\Jobs\CalculatePPJob;
-use App\Jobs\RecalculatePlayerData;
 use App\Models\DailyChallenge;
-use App\Models\Player;
 use App\Models\Score;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Log;
 
 class QueueSingleScorePPCalc extends Command
 {
@@ -39,9 +36,9 @@ class QueueSingleScorePPCalc extends Command
         $score = Score::query()->where('score_id', '=', $this->argument('score_id'))->first();
         $dailyChallenge = DailyChallenge::query()->where('id', '=', $score->daily_challenge)->first();
 
-        $unserialisedScores = collect([$score->getAttributes()]);
+        $unserialisedScore = $score->getAttributes();
 
-        dispatch(new CalculatePPJob($unserialisedScores, $dailyChallenge->beatmap_id, $dailyChallenge->ruleset_id))->onQueue('pp');
+        dispatch(new CalculatePPJob($unserialisedScore, $dailyChallenge->beatmap_id, $dailyChallenge->ruleset_id))->onQueue('pp');
         $this->info('Job queued');
     }
 }
