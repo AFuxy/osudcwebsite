@@ -34,7 +34,7 @@ class CalculatePPJob implements ShouldQueue
             ->where('score_id', $serialisedScore->score_id)
             ->update($ppValues);
 
-        if (!env('PP_RECALCULATION_IN_PROGRESS')) {
+        if (!config('app.osu_pp.recalculation_in_progress')) {
             RecalculatePlayerData::dispatch($serialisedScore->user_id);
         }
     }
