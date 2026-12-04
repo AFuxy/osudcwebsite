@@ -21,7 +21,7 @@ class QueuePPCalc extends Command
      *
      * @var string
      */
-    protected $description = 'Queue the pp recalculation the first 100k scores that require pp recalculation';
+    protected $description = 'Queue the pp recalculation for all scores that require pp recalculation';
 
     /**
      * Execute the console command.
@@ -34,7 +34,6 @@ class QueuePPCalc extends Command
                     ->orWhere('pp_version', '<', config('app.osu_pp.version'))
                     ->orWhereNull('pp_version');
             })
-            ->limit(100000)
             ->chunkById(50, function ($scores) {
             $dailyChallenges = $scores->pluck('daily_challenge')->unique();
 
