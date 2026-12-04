@@ -60,6 +60,7 @@ class CalculatePPJob implements ShouldQueue
     {
         $mode = $this->translateRulesetId($this->rulesetId);
 
+        // TODO: This doesn't work well for catch yet
         $switches = [
             "--mehs {$score->mehs}",
             "--goods {$score->goods}",
