@@ -128,5 +128,6 @@ return [
     ],
     'osu_pp' => [
         'version' => env('CURRENT_PP_VERSION'),
+        'recalculation_in_progress' => env('PP_RECALCULATION_IN_PROGRESS'),
     ]
 ];

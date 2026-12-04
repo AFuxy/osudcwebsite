@@ -130,7 +130,9 @@ class GetDailyChallengeLeaderboardData extends Command
         $unserialisedScores = collect($unserialisedScores);
 
         if (!$this->option('no-pp-schedule')){
-            dispatch(new CalculatePPJob($unserialisedScores, $dailyChallenge->beatmap_id, $dailyChallenge->ruleset_id))->onQueue('pp');
+            foreach ($unserialisedScores as $unserialisedScore) {
+                dispatch(new CalculatePPJob($unserialisedScore, $dailyChallenge->beatmap_id, $dailyChallenge->ruleset_id))->onQueue('pp');
+            }
         }
     }
 }
