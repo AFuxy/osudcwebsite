@@ -10,9 +10,6 @@ use App\Http\Controllers\PlayerSearchController;
 use App\Http\Controllers\TotalScoreLeaderboardController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
 Route::get('/', [HomeController::class, "index"])->name("home");
 Route::get('/streakholders', [\App\Http\Controllers\StreakHolderController::class, 'index'])->name('streakholders');
 Route::get('/leaderboard/{leaderboard}', [LeaderboardController::class, "index"])->name("leaderboard");

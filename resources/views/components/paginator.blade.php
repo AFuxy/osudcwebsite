@@ -3,7 +3,7 @@ $start = max(1, min($model->currentPage() - 2, $model->lastPage() - 4));
 $end = min($model->lastPage(), max($model->currentPage() + 2, 5));
 @endphp
 
-<nav aria-label="Page navigation example">
+<nav aria-label="Leaderboard pagination" class="flex justify-center">
     <ul class="flex items-center -space-x-px h-8 text-sm">
         <li>
             <a href="{{route(request()->route()->getName(), request()->route()->parameters())}}?page={{max(1, $model->currentPage() - 1)}}" class="flex items-center justify-center px-3 h-8 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
@@ -18,7 +18,7 @@ $end = min($model->lastPage(), max($model->currentPage() + 2, 5));
             <a href="{{route(request()->route()->getName(), request()->route()->parameters())}}?page=1" class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">1</a>
         </li>
         <li>
-            <a class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">...</a>
+            <span class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400">...</span>
         </li>
         @endif
         @for($i = $start; $i <= $end; $i++)
@@ -32,7 +32,7 @@ $end = min($model->lastPage(), max($model->currentPage() + 2, 5));
         @endfor
         @if($end < $model->lastPage())
             <li>
-                <a class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">...</a>
+                <span class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400">...</span>
             </li>
             <li>
                 <a href="{{route(request()->route()->getName(), request()->route()->parameters())}}?page={{$model->lastPage()}}" class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">{{$model->lastPage()}}</a>
