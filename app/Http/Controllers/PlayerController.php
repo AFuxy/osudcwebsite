@@ -34,21 +34,27 @@ class PlayerController extends Controller
             ]);
         }
 
+        $allowedSorts = ['daily_challenge', 'score', 'accuracy', 'attempts', 'placement', 'pp'];
+        $sort = $request->has('ppsort')
+            ? 'pp'
+            : (in_array($request->query('sort'), $allowedSorts, true) ? $request->query('sort') : null);
+        $dir = $request->has('ppsort')
+            ? 'desc'
+            : (in_array($request->query('dir'), ['asc', 'desc'], true) ? $request->query('dir') : 'desc');
+        $hideNoPp = $request->boolean('hide_no_pp');
+
+        $query = Score::query()
+            ->where('user_id', '=', $player->user_id)
+            ->with('dailyChallenge');
+
         $data = [];
         $data['player'] = $player;
-        if ($request->has('ppsort')) {
-            $data['dailychallenges'] = Score::query()
-                ->where('user_id', '=', $player->user_id)
-                ->orderByDesc('pp')
-                ->with('dailyChallenge')
-                ->get();
-        } else {
-            $data['dailychallenges'] = Score::query()
-                ->where('user_id', '=', $player->user_id)
-                ->orderBy('daily_challenge', 'ASC')
-                ->with('dailyChallenge')
-                ->get();
-        }
+        $data['dailychallenges'] = $sort
+            ? $query->orderBy($sort, $dir)->get()
+            : $query->orderBy('daily_challenge', 'ASC')->get();
+        $data['sort'] = $sort;
+        $data['dir'] = $sort ? $dir : null;
+        $data['hideNoPp'] = $hideNoPp;
 
         return view('playerinfo', $data);
     }
